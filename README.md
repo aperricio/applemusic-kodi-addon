@@ -193,5 +193,3 @@ plugin.audio.applemusic/
 ## Créditos y licencia
 
 Idea, pruebas y publicación: **aperricio**. Código escrito con la ayuda de **Claude** (Anthropic).
-
-Licencia: _pendiente de elegir_ (para complementos de Kodi lo habitual es GPL-2.0-or-later).
