@@ -105,8 +105,10 @@ Con ella activada, el complemento imita lo que hace el reproductor web de Apple 
 
 - Al empezar una canción envía un evento de inicio, con la duración exacta.
 - Al terminar, saltar o parar envía un evento de fin, con el segundo en que paraste y el motivo.
-- Si la canción empieza desde un álbum de tu biblioteca, indica el álbum. En otros contextos
-  (búsqueda, playlists, catálogo) no envía álbum.
+- Si la canción empieza desde un álbum o una playlist (de tu biblioteca o del catálogo), indica ese contexto,
+  como hace la web. Para las playlists del catálogo el formato es una deducción sin verificar.
+- Las canciones sueltas, sin álbum ni playlist (canciones destacadas, resultados de canciones, recomendaciones),
+  se envían sin contexto y **de momento Apple puede no contarlas**.
 - Ignora las pistas de menos de 3 segundos y la música que no es de este complemento.
 - Cada envío deja una línea `[applemusic] actividad ...` en `kodi.log` con el código HTTP de Apple.
 
@@ -144,6 +146,8 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 
 - Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos, vídeos musicales, radios ni letras.
 - La biblioteca es de solo lectura: no añade ni quita canciones, ni crea playlists.
+- Las canciones que suenan sueltas, sin álbum ni playlist, pueden no aparecer en el historial de Apple
+  (el formato de ese caso aún no se conoce).
 - Depende de direcciones no documentadas de Apple: si las cambia, el complemento deja de funcionar
   hasta que se actualice.
 - El `media-user-token` caduca (unos seis meses): hay que repetir la importación.
@@ -193,3 +197,5 @@ plugin.audio.applemusic/
 ## Créditos y licencia
 
 Idea, pruebas y publicación: **aperricio**. Código escrito con la ayuda de **Claude** (Anthropic).
+
+Licencia: _pendiente de elegir_ (para complementos de Kodi lo habitual es GPL-2.0-or-later).
