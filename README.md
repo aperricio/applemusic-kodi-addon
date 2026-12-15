@@ -18,6 +18,9 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - **Historial de reproducción:** las últimas canciones que has oído, una a una. Sirve para comprobar si
   Apple ha registrado una reproducción; Apple puede omitir algunas, y la lista «Recientes» de la web y la app
   solo muestra álbumes, playlists y emisoras.
+- **Cola de reproducción:** en álbumes, playlists y canciones, el menú contextual (pulsación larga o `C`)
+  ofrece **Añadir a la cola** y **Reproducir a continuación**, sin interrumpir lo que suena. La cola es la
+  lista de reproducción de Kodi (puedes verla, reordenarla y vaciarla desde «Reproduciendo»).
 - **Recomendaciones y búsqueda** por canciones, álbumes, artistas y playlists. En los artistas del catálogo,
   también sus canciones destacadas.
 - **Reproducción** del audio en AAC 256 kbps con DRM Widevine, a través de `inputstream.adaptive`.
@@ -200,6 +203,6 @@ plugin.audio.applemusic/
         └── browsers.py    # importación del token desde los navegadores
 ```
 
-## Créditos y licencia
+## Créditos
 
 Idea, pruebas y publicación: **aperricio**. Código escrito con la ayuda de **Claude** (Anthropic).
