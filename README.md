@@ -13,6 +13,9 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 ## Qué hace
 
 - **Biblioteca:** playlists, álbumes, artistas y canciones de tu cuenta, con carátulas y las vistas de muro de Kodi.
+- **Historial de reproducción:** las últimas canciones que has oído, una a una. Sirve para comprobar si
+  Apple ha registrado una reproducción; Apple puede omitir algunas, y la lista «Recientes» de la web y la app
+  solo muestra álbumes, playlists y emisoras.
 - **Recomendaciones y búsqueda** por canciones, álbumes, artistas y playlists. En los artistas del catálogo,
   también sus canciones destacadas.
 - **Reproducción** del audio en AAC 256 kbps con DRM Widevine, a través de `inputstream.adaptive`.
@@ -107,8 +110,9 @@ Con ella activada, el complemento imita lo que hace el reproductor web de Apple 
 - Al terminar, saltar o parar envía un evento de fin, con el segundo en que paraste y el motivo.
 - Si la canción empieza desde un álbum o una playlist (de tu biblioteca o del catálogo), indica ese contexto,
   como hace la web. Para las playlists del catálogo el formato es una deducción sin verificar.
-- Las canciones sueltas, sin álbum ni playlist (canciones destacadas, resultados de canciones, recomendaciones),
-  se envían sin contexto y **de momento Apple puede no contarlas**.
+- Las canciones sueltas, sin álbum ni playlist, se envían con el formato que usa la web para una canción
+  de los resultados de búsqueda. En otras pantallas (canciones destacadas, Canciones de la biblioteca,
+  recomendaciones) es una deducción sin verificar.
 - Ignora las pistas de menos de 3 segundos y la música que no es de este complemento.
 - Cada envío deja una línea `[applemusic] actividad ...` en `kodi.log` con el código HTTP de Apple.
 
@@ -146,8 +150,8 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 
 - Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos, vídeos musicales, radios ni letras.
 - La biblioteca es de solo lectura: no añade ni quita canciones, ni crea playlists.
-- Las canciones que suenan sueltas, sin álbum ni playlist, pueden no aparecer en el historial de Apple
-  (el formato de ese caso aún no se conoce).
+- El envío de reproducciones imita formatos observados en la web; en pantallas no verificadas puede no
+  contarse en el historial de Apple.
 - Depende de direcciones no documentadas de Apple: si las cambia, el complemento deja de funcionar
   hasta que se actualice.
 - El `media-user-token` caduca (unos seis meses): hay que repetir la importación.
@@ -197,5 +201,3 @@ plugin.audio.applemusic/
 ## Créditos y licencia
 
 Idea, pruebas y publicación: **aperricio**. Código escrito con la ayuda de **Claude** (Anthropic).
-
-Licencia: _pendiente de elegir_ (para complementos de Kodi lo habitual es GPL-2.0-or-later).
