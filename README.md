@@ -13,6 +13,8 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 ## Qué hace
 
 - **Biblioteca:** playlists, álbumes, artistas y canciones de tu cuenta, con carátulas y las vistas de muro de Kodi.
+- **Reproducciones recientes:** los álbumes y playlists que has oído, igual que el apartado «Recientes» de
+  Apple Music (las emisoras no se muestran).
 - **Historial de reproducción:** las últimas canciones que has oído, una a una. Sirve para comprobar si
   Apple ha registrado una reproducción; Apple puede omitir algunas, y la lista «Recientes» de la web y la app
   solo muestra álbumes, playlists y emisoras.
