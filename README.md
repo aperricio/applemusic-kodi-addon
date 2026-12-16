@@ -36,7 +36,7 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - Dependencias, que Kodi instala solas desde su repositorio oficial: `script.module.requests`,
   `inputstream.adaptive` y `script.module.inputstreamhelper`.
 
-> Probado en Manjaro Linux (x86_64) con Kodi 21. En otros sistemas (Windows, macOS, Android, LibreELEC,
+> Probado en Manjaro Linux (x86_64), SteamOS y Windows con Kodi 21. En otros sistemas (macOS, Android, LibreELEC,
 > Raspberry Pi) no está probado.
 
 ## Instalación
