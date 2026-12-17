@@ -21,8 +21,13 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - **Cola de reproducción:** en álbumes, playlists y canciones, el menú contextual (pulsación larga o `C`)
   ofrece **Añadir a la cola** y **Reproducir a continuación**, sin interrumpir lo que suena. La cola es la
   lista de reproducción de Kodi (puedes verla, reordenarla y vaciarla desde «Reproduciendo»).
-- **Recomendaciones y búsqueda** por canciones, álbumes, artistas y playlists. En los artistas del catálogo,
-  también sus canciones destacadas.
+- **Añadido recientemente:** lo último que has añadido a tu biblioteca.
+- **Novedades para ti:** los discos nuevos que Apple te recomienda. Se localiza por el título del grupo, así que si
+  Apple lo renombrara o lo retirara, avisará de que no está disponible.
+- **Recomendaciones:** los mismos grupos que en «Escuchar ahora» de Apple Music (los de solo emisoras no se muestran).
+- **Búsqueda** de canciones, álbumes, artistas y playlists. En los artistas del catálogo, también sus canciones
+  destacadas.
+- **Ajustes** en el menú principal, sin tener que usar el menú contextual.
 - **Reproducción** del audio en AAC 256 kbps con DRM Widevine, a través de `inputstream.adaptive`.
 - **Inicio de sesión automático:** intenta coger tu sesión del navegador en lugar de pedirte tokens.
 - **Instala Widevine por ti** si Kodi no lo tiene, como hacen los complementos de Prime Video o Netflix.
@@ -36,8 +41,8 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - Dependencias, que Kodi instala solas desde su repositorio oficial: `script.module.requests`,
   `inputstream.adaptive` y `script.module.inputstreamhelper`.
 
-> Probado en Manjaro Linux (x86_64), SteamOS y Windows con Kodi 21. En otros sistemas (macOS, Android, LibreELEC,
-> Raspberry Pi) no está probado.
+> **Probado en:** Manjaro Linux (Kodi 21, modo nativo y compatible), SteamOS y Windows (Kodi 21, modo compatible;
+> el modo nativo falló en estos dos). En macOS, Android, LibreELEC y Raspberry Pi no está probado.
 
 ## Instalación
 
@@ -47,8 +52,9 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 
 ## Primer uso: qué pasa y en qué orden
 
-1. **Abres el complemento.** Si falta la sesión, pregunta si quieres importarla del navegador.
-   Si aceptas, busca la sesión, la comprueba con Apple y la guarda, y rellena tu tienda (por ejemplo `es`).
+1. **Abres el complemento.** Si falta la sesión, te deja elegir cómo iniciarla: importarla del navegador,
+   pegar el token, leerlo de un archivo de texto o abrir los ajustes. Con cualquier opción se comprueba el
+   token con Apple y se rellena tu tienda (por ejemplo `es`).
 2. **Pulsas una canción.** Si Widevine o `inputstream.adaptive` faltan, el ayudante de Kodi ofrece instalarlos
    (confirma los avisos). Esto solo ocurre la primera vez.
 3. **Suena la canción.** Una sola vez aparece un aviso con la forma de cambiar de reproductor por si en tu
@@ -57,22 +63,51 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 ## Inicio de sesión
 
 Apple identifica tu cuenta con una cookie llamada `media-user-token` y exige además un token público de
-desarrollador. El complemento se ocupa de los dos:
+desarrollador. El complemento se ocupa de los dos.
 
-- **Token de usuario (`media-user-token`).** Se importa del navegador. Se busca en este orden:
-  Firefox, LibreWolf, Chrome, Chromium, Brave, Vivaldi y Edge, en todos sus perfiles (incluidas las rutas
-  de Snap y Flatpak). Se queda con la primera sesión que Apple acepte, y avisa si están todas caducadas.
-  Puedes repetir la importación cuando quieras desde los ajustes. Dura unos seis meses.
-  - **Firefox:** funciona en cualquier sistema.
-  - **Navegadores basados en Chromium:** solo en Linux, y necesitan `openssl` (o `pycryptodome`). Para leer
-    la clave del llavero GNOME/libsecret hace falta `secret-tool`; sin llavero se usa la clave por defecto.
-    No funcionan con KWallet ni con Flatpak aislado, y no están soportados en Windows ni macOS.
-  - **Si no hay manera:** abre las herramientas de desarrollador de tu navegador (F12), busca la cookie
-    `media-user-token` de apple.com y pega su valor en los ajustes del complemento.
-- **Token de desarrollador.** Es el que el propio reproductor web de Apple Music lleva dentro de su JavaScript.
-  El complemento lo descarga solo, lo guarda y lo renueva cuando caduca. Si algún día falla la detección,
-  puedes pegarlo a mano en los ajustes (cabecera `Authorization: Bearer ...` de cualquier petición
-  a `amp-api.music.apple.com`, sin la palabra `Bearer`).
+### Token de usuario (`media-user-token`)
+
+Hay cuatro formas de dárselo, y todas se comprueban con Apple antes de guardarse:
+
+1. **Importar del navegador** (botón en los ajustes, o al abrir el complemento por primera vez). Busca, en este
+   orden, Firefox, LibreWolf, Chrome, Chromium, Brave, Vivaldi y Edge, en todos sus perfiles, y se queda con la
+   primera sesión que Apple acepte.
+   - **Firefox y LibreWolf:** Linux, Windows y macOS, con las carpetas de perfil habituales (en Linux, también
+     las de Snap y Flatpak, si Kodi puede verlas). En macOS no está probado.
+   - **Navegadores basados en Chromium:** solo en Linux, y necesitan `openssl` (o `pycryptodome`). Para leer la
+     clave del llavero GNOME/libsecret hace falta `secret-tool`; sin llavero se usa la clave por defecto.
+     No funcionan con KWallet ni en Windows o macOS.
+   - **Si Kodi está en Flatpak o Snap** (por ejemplo, en SteamOS), no puede ver los datos del navegador y esta
+     vía no encontrará nada. Usa una de las siguientes.
+2. **Pegar el token:** botón «Pegar el token a mano» en los ajustes. Abre un cuadro de texto de Kodi. Acepta el
+   valor suelto, con el prefijo `media-user-token=` o toda la línea de cookies. Necesitas poder pegar (Ctrl+V);
+   con mando o pantalla táctil puede no ser posible, y entonces usa la tercera.
+3. **Leer el token de un archivo de texto:** guarda el valor de la cookie en un `.txt` cualquiera (puedes
+   copiarlo en otro equipo y llevarlo en un USB) y elige el archivo con «Leer el token de un archivo de texto».
+4. **Editar `settings.xml`** (con Kodi **cerrado**). Es el fichero de datos del complemento:
+   - Linux: `~/.kodi/userdata/addon_data/plugin.audio.applemusic/settings.xml`
+   - Windows: `%APPDATA%\Kodi\userdata\addon_data\plugin.audio.applemusic\settings.xml`
+   - Kodi en Flatpak: dentro de la carpeta de la aplicación en `~/.var/app/`, en `userdata/addon_data/...`
+
+   Si el fichero no existe, ábrelo una vez desde Kodi para que se cree, o créalo. Añade una línea dentro de
+   `<settings>`, con el token en una sola línea, sin espacios ni saltos:
+
+   ```xml
+   <settings version="2">
+       <setting id="media_user_token">0.AQUI_TU_TOKEN</setting>
+   </settings>
+   ```
+
+**Cómo conseguir el valor de la cookie a mano:** entra en <https://music.apple.com> con tu cuenta, abre las
+herramientas de desarrollador del navegador (F12), busca en *Almacenamiento* (Firefox) o *Application* (Chrome)
+las cookies de `music.apple.com` y copia el valor de `media-user-token`. Caduca a los seis meses más o menos.
+
+### Token de desarrollador
+
+Es el que el propio reproductor web de Apple Music lleva dentro de su JavaScript. El complemento lo descarga
+solo, lo guarda y lo renueva cuando caduca. Si algún día falla la detección, puedes pegarlo a mano en los
+ajustes (cabecera `Authorization: Bearer ...` de cualquier petición a `amp-api.music.apple.com`, sin la palabra
+`Bearer`).
 
 ## Widevine
 
@@ -103,6 +138,10 @@ En los ajustes, la casilla **"Usar el reproductor de música de Kodi"** viene **
 </playercorefactory>
 ```
 
+> **En las pruebas:** el modo nativo funcionó en Manjaro y falló en SteamOS y Windows. Cuando falla, las
+> canciones saltan sin sonar y el complemento avisa de que se desactive la casilla; al hacerlo, ofrece crear la
+> regla del modo compatible, que funcionó en los tres sistemas.
+
 > **Atención:** si ya tienes esa regla puesta, Kodi usará el reproductor de vídeo también en modo nativo.
 > Para probar el modo nativo de verdad, quita o renombra ese fichero.
 
@@ -131,6 +170,8 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 | Ajuste | Para qué sirve |
 |---|---|
 | Importar sesión desde el navegador | Botón que busca y comprueba el `media-user-token`. |
+| Pegar el token a mano | Botón: abre un cuadro de texto para pegar el valor de la cookie. |
+| Leer el token de un archivo de texto | Botón: elige un `.txt` que contenga el token. |
 | Media-User-Token | Cookie de tu sesión (se rellena sola al importar; se puede pegar a mano). |
 | Tienda (storefront) | País de tu cuenta (`es`, `us`, `mx`...). Se rellena al importar. |
 | Idioma | Idioma que se pide a Apple (`es-ES`, `en-US`...). |
@@ -178,7 +219,7 @@ grep -a "\[applemusic\]" ~/.kodi/temp/kodi.log
 | "No se encontró el developer token" | Pega el token de desarrollador a mano en los ajustes. |
 | "Apple no acepta las sesiones" | El token está caducado: vuelve a entrar en music.apple.com y repite la importación. |
 | Pide instalar Widevine otra vez | Mira los mensajes de `inputstreamhelper` en el log. |
-| No importa desde el navegador | Pega la cookie a mano. Línea útil del log: `sesiones encontradas en navegadores`. |
+| No importa desde el navegador | Usa «Pegar el token» o «Leer el token de un archivo». En Flatpak/Snap es lo esperado. Línea útil del log: `sesiones encontradas en navegadores`. |
 
 ## Seguridad y privacidad
 
