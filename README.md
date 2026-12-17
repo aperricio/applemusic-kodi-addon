@@ -13,7 +13,7 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 ## Qué hace
 
 - **Biblioteca:** playlists, álbumes, artistas y canciones de tu cuenta, con carátulas y las vistas de muro de Kodi.
-- **Reproducciones recientes:** los álbumes y playlists que has oído, igual que el apartado «Recientes» de
+- **Reproducciones recientes** (dentro de Inicio): los álbumes y playlists que has oído, igual que el apartado «Recientes» de
   Apple Music (las emisoras no se muestran).
 - **Historial de reproducción:** las últimas canciones que has oído, una a una. Sirve para comprobar si
   Apple ha registrado una reproducción; Apple puede omitir algunas, y la lista «Recientes» de la web y la app
@@ -21,10 +21,10 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - **Cola de reproducción:** en álbumes, playlists y canciones, el menú contextual (pulsación larga o `C`)
   ofrece **Añadir a la cola** y **Reproducir a continuación**, sin interrumpir lo que suena. La cola es la
   lista de reproducción de Kodi (puedes verla, reordenarla y vaciarla desde «Reproduciendo»).
-- **Añadido recientemente:** lo último que has añadido a tu biblioteca.
-- **Novedades para ti:** los discos nuevos que Apple te recomienda. Se localiza por el título del grupo, así que si
-  Apple lo renombrara o lo retirara, avisará de que no está disponible.
-- **Recomendaciones:** los mismos grupos que en «Escuchar ahora» de Apple Music (los de solo emisoras no se muestran).
+- **Inicio:** las mismas filas que «Escuchar ahora» en Apple Music (Top selecciones, Reproducciones recientes,
+  Novedades para ti, Playlists para ti...), tal como las ofrezca Apple en cada momento: si añade, renombra o
+  retira una, el complemento lo refleja solo. Las filas que son solo emisoras no se muestran.
+- **Biblioteca:** Añadido recientemente, Artistas, Álbumes, Canciones y Playlists.
 - **Búsqueda** de canciones, álbumes, artistas y playlists. En los artistas del catálogo, también sus canciones
   destacadas.
 - **Ajustes** en el menú principal, sin tener que usar el menú contextual.
