@@ -46,8 +46,9 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - Dependencias, que Kodi instala solas desde su repositorio oficial: `script.module.requests`,
   `inputstream.adaptive` y `script.module.inputstreamhelper`.
 
-> **Probado en:** Manjaro Linux (Kodi 21, modo nativo y compatible), y SteamOS, Windows y Batocera (modo
-> compatible; el modo nativo falló en SteamOS y Windows). En macOS, Android, LibreELEC y Raspberry Pi no está probado.
+> **Probado en:** Manjaro Linux (Kodi 21, modo nativo y compatible), y SteamOS, Windows, Batocera y LibreELEC
+> x86_64 (modo compatible; el modo nativo falló en SteamOS y Windows). En macOS, Android y Raspberry Pi (ARM) no
+> está probado.
 
 ## Instalación
 
@@ -107,6 +108,8 @@ Hay cuatro formas de dárselo, y todas se comprueban con Apple antes de guardars
    - Linux: `~/.kodi/userdata/addon_data/plugin.audio.applemusic/settings.xml`
    - Windows: `%APPDATA%\Kodi\userdata\addon_data\plugin.audio.applemusic\settings.xml`
    - Kodi en Flatpak: dentro de la carpeta de la aplicación en `~/.var/app/`, en `userdata/addon_data/...`
+   - LibreELEC: `/storage/.kodi/userdata/addon_data/plugin.audio.applemusic/settings.xml` (se puede copiar por red,
+     por SMB, al recurso compartido `Userdata`). En Batocera también se puede copiar el fichero por red.
 
    Si el fichero no existe, ábrelo una vez desde Kodi para que se cree, o créalo. Añade una línea dentro de
    `<settings>`, con el token en una sola línea, sin espacios ni saltos:
@@ -200,6 +203,7 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 | Usar el reproductor de música de Kodi | Activada: modo nativo. Desactivada: modo compatible. |
 | Informar a Apple de lo que escuchas | Experimental, desactivada por defecto. |
 | Radio: usar el certificado de Widevine | Solo si una emisora en directo no suena. |
+| Vistas de muro en Inicio y Radio | Activada: ofrecen muro, shift y muro de información, pero la vista de lista pierde los iconos pequeños. Desactivada: al revés. |
 | ID de vista forzada | Opcional. En Estuary: `500` muro, `52` muro de iconos, `51` póster. Vacío: la elige tu skin. |
 
 ## Cómo funciona por dentro
@@ -239,6 +243,8 @@ grep -a "\[applemusic\]" ~/.kodi/temp/kodi.log
 | Síntoma | Qué mirar |
 |---|---|
 | Una emisora de radio no suena | Activa «Radio: usar el certificado de Widevine» y prueba de nuevo; mira las líneas `radio` del log. |
+| No suena nada en LibreELEC | Revisa la salida de audio en Ajustes → Sistema → Audio: por defecto puede estar en otra. |
+| Tras instalar el repositorio no se puede entrar en su contenido | Espera unos segundos y vuelve a entrar; si no, actualiza el repositorio (menú contextual → Actualizar) o reinicia Kodi. |
 | Salta de canción sin sonar | Desactiva el reproductor nativo (modo compatible) y reinicia Kodi si crea la regla. |
 | "No se encontró el developer token" | Pega el token de desarrollador a mano en los ajustes. |
 | "Apple no acepta las sesiones" | El token está caducado: vuelve a entrar en music.apple.com y repite la importación. |
