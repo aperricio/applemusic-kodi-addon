@@ -32,6 +32,9 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - **Ajustes** en el menú principal, sin tener que usar el menú contextual.
 - **Reproducción** del audio en AAC 256 kbps con DRM Widevine, a través de `inputstream.adaptive`.
 - **Inicio de sesión automático:** intenta coger tu sesión del navegador en lugar de pedirte tokens.
+- **Letras:** el complemento no trae letras propias, pero es compatible con los complementos de letras de los
+  repositorios oficiales de Kodi (probado con dos). Se recomienda [Lyrics View](https://kodi.tv/addons/omega/script.module.lyricsview/),
+  por su aspecto moderno.
 - **Instala Widevine por ti** si Kodi no lo tiene, como hacen los complementos de Prime Video o Netflix.
 - **Opcional:** puede avisar a Apple de lo que escuchas, para que salga en "reproducido recientemente".
 
@@ -213,7 +216,7 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 
 ## Limitaciones conocidas
 
-- Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos, vídeos musicales ni letras.
+- Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos ni vídeos musicales.
 - De la radio solo se reproducen las emisoras en directo; las de artista y género no.
 - La biblioteca es de solo lectura: no añade ni quita canciones, ni crea playlists.
 - El envío de reproducciones imita formatos observados en la web; en pantallas no verificadas puede no
