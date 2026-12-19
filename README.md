@@ -25,8 +25,10 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
   Novedades para ti, Playlists para ti...), tal como las ofrezca Apple en cada momento: si añade, renombra o
   retira una, el complemento lo refleja solo. Las filas que son solo emisoras no se muestran.
 - **Biblioteca:** Añadido recientemente, Artistas, Álbumes, Canciones y Playlists.
-- **Búsqueda** de canciones, álbumes, artistas y playlists. En los artistas del catálogo, también sus canciones
-  destacadas.
+- **Radio:** las emisoras en directo de Apple (Apple Music 1, Hits, Country, Uno, Club, Chill y las que Apple
+  ponga en «En directo ahora»). Las emisoras de artista o género todavía no se pueden reproducir.
+- **Búsqueda** de canciones, álbumes, artistas, playlists y radios. En los artistas del catálogo, también sus
+  canciones destacadas.
 - **Ajustes** en el menú principal, sin tener que usar el menú contextual.
 - **Reproducción** del audio en AAC 256 kbps con DRM Widevine, a través de `inputstream.adaptive`.
 - **Inicio de sesión automático:** intenta coger tu sesión del navegador en lugar de pedirte tokens.
@@ -41,14 +43,28 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 - Dependencias, que Kodi instala solas desde su repositorio oficial: `script.module.requests`,
   `inputstream.adaptive` y `script.module.inputstreamhelper`.
 
-> **Probado en:** Manjaro Linux (Kodi 21, modo nativo y compatible), SteamOS y Windows (Kodi 21, modo compatible;
-> el modo nativo falló en estos dos). En macOS, Android, LibreELEC y Raspberry Pi no está probado.
+> **Probado en:** Manjaro Linux (Kodi 21, modo nativo y compatible), y SteamOS, Windows y Batocera (modo
+> compatible; el modo nativo falló en SteamOS y Windows). En macOS, Android, LibreELEC y Raspberry Pi no está probado.
 
 ## Instalación
 
+### Con el repositorio (recomendado: recibes las actualizaciones)
+
+1. En Kodi: **Ajustes → Explorador de archivos → Añadir fuente**, escribe `https://aperricio.github.io/kodi-addons/`
+   y ponle un nombre (por ejemplo, `aperricio`).
+2. **Complementos → Instalar desde archivo zip**, elige esa fuente y el `.zip` del repositorio.
+3. **Complementos → Instalar desde repositorio →** el repositorio **→ Complementos de música → Apple Music**.
+
+Los archivos también están en <https://github.com/aperricio/kodi-addons>.
+
+### Con el zip del complemento
+
 1. Descarga el `.zip` del complemento.
 2. En Kodi: **Complementos → Instalar desde archivo zip** (puede que tengas que permitir *orígenes desconocidos*).
-3. Antes de abrirlo, entra en <https://music.apple.com> con tu cuenta en tu navegador.
+
+### Antes de abrirlo
+
+Entra en <https://music.apple.com> con tu cuenta en tu navegador.
 
 ## Primer uso: qué pasa y en qué orden
 
@@ -142,6 +158,8 @@ En los ajustes, la casilla **"Usar el reproductor de música de Kodi"** viene **
 > canciones saltan sin sonar y el complemento avisa de que se desactive la casilla; al hacerlo, ofrece crear la
 > regla del modo compatible, que funcionó en los tres sistemas.
 
+> La **radio** no depende de esta casilla: Kodi la reproduce siempre con su reproductor de vídeo.
+
 > **Atención:** si ya tienes esa regla puesta, Kodi usará el reproductor de vídeo también en modo nativo.
 > Para probar el modo nativo de verdad, quita o renombra ese fichero.
 
@@ -178,6 +196,7 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 | Developer token (opcional) | Solo si falla la detección automática. |
 | Usar el reproductor de música de Kodi | Activada: modo nativo. Desactivada: modo compatible. |
 | Informar a Apple de lo que escuchas | Experimental, desactivada por defecto. |
+| Radio: usar el certificado de Widevine | Solo si una emisora en directo no suena. |
 | ID de vista forzada | Opcional. En Estuary: `500` muro, `52` muro de iconos, `51` póster. Vacío: la elige tu skin. |
 
 ## Cómo funciona por dentro
@@ -194,7 +213,8 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 
 ## Limitaciones conocidas
 
-- Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos, vídeos musicales, radios ni letras.
+- Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos, vídeos musicales ni letras.
+- De la radio solo se reproducen las emisoras en directo; las de artista y género no.
 - La biblioteca es de solo lectura: no añade ni quita canciones, ni crea playlists.
 - El envío de reproducciones imita formatos observados en la web; en pantallas no verificadas puede no
   contarse en el historial de Apple.
@@ -215,6 +235,7 @@ grep -a "\[applemusic\]" ~/.kodi/temp/kodi.log
 
 | Síntoma | Qué mirar |
 |---|---|
+| Una emisora de radio no suena | Activa «Radio: usar el certificado de Widevine» y prueba de nuevo; mira las líneas `radio` del log. |
 | Salta de canción sin sonar | Desactiva el reproductor nativo (modo compatible) y reinicia Kodi si crea la regla. |
 | "No se encontró el developer token" | Pega el token de desarrollador a mano en los ajustes. |
 | "Apple no acepta las sesiones" | El token está caducado: vuelve a entrar en music.apple.com y repite la importación. |
