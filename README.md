@@ -13,6 +13,7 @@ suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún 
 ## Qué hace
 
 - **Biblioteca:** playlists, álbumes, artistas y canciones de tu cuenta, con carátulas y las vistas de muro de Kodi.
+  Incluye la música propia que hayas subido a tu biblioteca (iTunes Match o archivos tuyos).
 - **Reproducciones recientes** (dentro de Inicio): los álbumes y playlists que has oído, igual que el apartado «Recientes» de
   Apple Music (las emisoras no se muestran).
 - **Historial de reproducción:** las últimas canciones que has oído, una a una. Sirve para comprobar si
@@ -221,6 +222,7 @@ cuerpo del mensaje (la propia web también los incluye en el cuerpo), y solo hac
 ## Limitaciones conocidas
 
 - Solo audio en AAC 256 kbps: sin Lossless, Dolby Atmos ni vídeos musicales.
+- La música subida a tu biblioteca suena, pero de momento no se informa a Apple de esas reproducciones.
 - De la radio solo se reproducen las emisoras en directo; las de artista y género no.
 - La biblioteca es de solo lectura: no añade ni quita canciones, ni crea playlists.
 - El envío de reproducciones imita formatos observados en la web; en pantallas no verificadas puede no
