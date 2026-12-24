@@ -1,4 +1,8 @@
 # Apple Music para Kodi (no oficial)
+
+<p align="center">
+    <img src="img/icon.png" alt="icon" width="500">
+</p>
  
 Complemento de música para **Kodi** que permite navegar y reproducir **Apple Music** con tu propia
 suscripción. Está escrito solo en Python: no necesita Electron, Qt ni ningún programa externo.
